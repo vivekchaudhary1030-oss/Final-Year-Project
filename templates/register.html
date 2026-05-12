@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - StockPrice Prediction</title>
+    <!-- Link to our global dark theme CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #0d1627, var(--bg-dark));
+            padding: 40px 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 500px; /* Slightly wider for the register form */
+            text-align: center;
+        }
+        .auth-header {
+            margin-bottom: 25px;
+        }
+        .auth-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .auth-logo span {
+            color: var(--accent-cyan);
+        }
+        .auth-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .error-message {
+            background-color: rgba(255, 59, 92, 0.1);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none; /* Hidden by default, toggled by JS */
+        }
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        /* Grid layout for form fields to look compact */
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        /* Custom File Input Styling */
+        input[type="file"] {
+            padding: 9px;
+            background-color: var(--bg-dark);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        input[type="file"]::-webkit-file-upload-button {
+            background-color: var(--border-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="premium-card auth-card">
+            
+            <div class="auth-header">
+                <div class="auth-logo">StockPrice <span>Prediction</span></div>
+                <div class="auth-subtitle">Create your terminal account</div>
+            </div>
+
+            <!-- Server Error Messages -->
+            {% if error %}
+                <div class="error-message" style="display: block;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <!-- Client-side JS Error Messages -->
+            <div id="jsError" class="error-message"></div>
+
+            <!-- Register Form -->
+            <form action="{{ url_for('register') }}" method="POST" enctype="multipart/form-data" id="registerForm">
+                
+                <div class="form-group" style="text-align: left;">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control" placeholder="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="text-align: left;">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="name@gmail.com" required>
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 9931044108" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label for="profile_image">Profile Photo (Optional)</label>
+                    <input type="file" id="profile_image" name="profile_image" class="form-control" accept="image/png, image/jpeg">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="text-align: left;">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Create password" required minlength="6">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Repeat password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="registerBtn">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Form Validation Script -->
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            const errorBox = document.getElementById('jsError');
+            
+            // Check if passwords match
+            if (password !== confirm) {
+                e.preventDefault(); // Stop form submission
+                errorBox.innerText = "Passwords do not match. Please try again.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            // If everything is fine, show loading state
+            errorBox.style.display = 'none';
+            const btn = document.getElementById('registerBtn');
+            btn.innerHTML = 'Creating account... <span style="animation: pulse 1s infinite;">⏳</span>';
+            btn.style.opacity = '0.8';
+            btn.style.pointerEvents = 'none';
+        });
+    </script>
+
+</body>
+</html>

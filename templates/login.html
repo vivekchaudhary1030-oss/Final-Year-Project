@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Stock Price Prediction</title>
+    <!-- Link to our global dark theme CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Page Specific Styles for Centering -->
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle at top right, #5d8f93, var(--bg-dark));
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .auth-header {
+            margin-bottom: 30px;
+        }
+        .auth-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .auth-logo span {
+            color: var(--accent-cyan);
+        }
+        .auth-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .error-message {
+            background-color: rgba(255, 59, 92, 0.1);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="premium-card auth-card">
+            
+            <div class="auth-header">
+                <div class="auth-logo">StockPrice <span>Prediction</span></div>
+                <div class="auth-subtitle">Sign in to your terminal</div>
+            </div>
+
+            <!-- Display Error Messages from Flask -->
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <!-- Login Form -->
+            <form action="{{ url_for('login') }}" method="POST" id="loginForm">
+                
+                <div class="form-group" style="text-align: left;">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required autocomplete="email">
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-submit" id="loginBtn">
+                    Login securely
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Simple loading animation script -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = 'Authenticating... <span style="animation: pulse 1s infinite;">⏳</span>';
+            btn.style.opacity = '0.8';
+            btn.style.pointerEvents = 'none'; // Prevent double clicking
+        });
+    </script>
+    
+
+</body>
+</html>

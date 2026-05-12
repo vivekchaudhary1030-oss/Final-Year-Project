@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ symbol }} - StockPrice Prediction</title>
+    <!-- Global & Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stock_detail.css') }}">
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================
+             LEFT SIDEBAR
+        ========================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">StockPrice <span>Prediction</span></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('home') }}">🏠 Dashboard</a></li>
+                <li><a href="{{ url_for('stock_analysis') }}">📊 Stock Analysis</a></li>
+                <li><a href="{{ url_for('profile') }}">👤 Profile</a></li>
+                <li class="logout"><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- ==========================================
+             MAIN CONTENT AREA
+        ========================================== -->
+        <main class="main-content">
+            
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <div class="welcome-text">Stock Overview</div>
+                
+                <!-- GLOBAL SEARCH BAR -->
+                <div class="global-search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="globalSearchInput" class="search-input" placeholder="Search any stock..." autocomplete="off">
+                    <div id="searchDropdown" class="search-dropdown"></div>
+                </div>
+
+                <div class="market-status" id="marketStatusBox">
+                    <span class="status-dot"></span> Market: <strong>--</strong>
+                </div>
+            </header>
+
+            <!-- STOCK DETAIL CONTENT -->
+            <div class="detail-content">
+                
+                <!-- STOCK HEADER -->
+                <div class="stock-header premium-card skeleton" id="stockHeader">
+                    <div class="header-left">
+                        <div class="stock-title">
+                            <h1 id="stockName">--</h1>
+                            <span class="badge default" id="stockExchange">--</span>
+                            <span class="symbol-text">{{ symbol }}</span>
+                        </div>
+                        <div class="stock-price-box">
+                            <h2 id="livePrice">₹--</h2>
+                            <div class="price-change" id="priceChange">-- (--%)</div>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn-glow" id="watchlistBtn" onclick="toggleWatchlist()">
+                            ⭐ Add to Watchlist
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MAIN GRID -->
+                <div class="detail-grid">
+                    
+                    <!-- LEFT COLUMN (Charts & Predictions) -->
+                    <div class="left-column">
+                        
+                        <div class="premium-card chart-card">
+                            <div class="chart-controls">
+                                <div style="display: flex; gap: 15px; align-items: center;">
+                                    <h3>Interactive Chart</h3>
+                                    <!-- Chart Type Toggle: Line vs Candle -->
+                                    <div class="time-filters" style="display: flex; background: rgba(0,0,0,0.2); padding: 3px; border-radius: 8px;">
+                                        <button class="time-btn active" id="typeLine" style="font-size: 12px; padding: 5px 10px;">📈 Line</button>
+                                        <button class="time-btn" id="typeCandle" style="font-size: 12px; padding: 5px 10px;">📊 Candle</button>
+                                    </div>
+                                </div>
+                        
+                                <!-- Time Period Filters -->
+                                <div class="time-filters">
+                                    <button class="time-btn" data-period="1mo">1M</button>
+                                    <button class="time-btn" data-period="3mo">3M</button>
+                                    <button class="time-btn active" data-period="6mo">6M</button>
+                                    <button class="time-btn" data-period="1y">1Y</button>
+                                    <button class="time-btn" data-period="5y">5Y</button>
+                                </div>
+                            </div>
+                        
+                            <!-- 
+                              IMPORTANT: We removed <canvas>. 
+                              TradingView injects its own high-performance engine into this div.
+                            -->
+                            <div class="chart-container skeleton" id="chartContainer" style="height: 400px; width: 100%; position: relative;">
+                                <!-- Chart will be injected here by stock_detail.js -->
+                            </div>
+                        </div>
+                        <!-- AI PREDICTION SECTION -->
+                        <div class="premium-card ai-card skeleton" id="aiCard">
+                            <h3>🤖 7-Day AI Forecast</h3>
+                            <div class="ai-content">
+                                <div class="ai-signal" id="aiSignalBox">
+                                    <h4 id="aiRecommendation">--</h4>
+                                    <p>Confidence: <span id="aiConfidence">--%</span></p>
+                                </div>
+                                <div class="ai-graph">
+                                    <p class="text-muted">Expected Price Target</p>
+                                    <h3 id="aiTargetPrice" class="text-cyan">₹--</h3>
+                                    <p id="aiRisk" class="risk-badge">Risk: Calculating...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- NEWS SECTION -->
+                        <div class="premium-card news-card">
+                            <h3>Latest News</h3>
+                            <div id="newsList" class="skeleton" style="min-height: 150px;">
+                                <!-- News items injected here -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT COLUMN (Stats & Info) -->
+                    <div class="right-column">
+                        
+                        <!-- KEY STATISTICS -->
+                        <div class="premium-card stats-card">
+                            <h3>Key Statistics</h3>
+                            <div class="stats-list skeleton" id="statsList">
+                                <div class="stat-row"><span>Previous Close</span><strong id="statPrevClose">--</strong></div>
+                                <div class="stat-row"><span>Open</span><strong id="statOpen">--</strong></div>
+                                <div class="stat-row"><span>52 Week High</span><strong id="stat52High">--</strong></div>
+                                <div class="stat-row"><span>52 Week Low</span><strong id="stat52Low">--</strong></div>
+                                <div class="stat-row"><span>Market Cap</span><strong id="statMarketCap">--</strong></div>
+                                <div class="stat-row"><span>Volume</span><strong id="statVolume">--</strong></div>
+                                <div class="stat-row"><span>P/E Ratio</span><strong id="statPE">--</strong></div>
+                                <div class="stat-row"><span>EPS (TTM)</span><strong id="statEPS">--</strong></div>
+                                <div class="stat-row"><span>Dividend Yield</span><strong id="statDiv">--</strong></div>
+                                <div class="stat-row"><span>Beta</span><strong id="statBeta">--</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- COMPANY PROFILE -->
+                        <div class="premium-card company-card">
+                            <h3>About Company</h3>
+                            <div class="company-info skeleton" id="companyInfo">
+                                <div class="tags">
+                                    <span class="badge default" id="compSector">Sector</span>
+                                    <span class="badge default" id="compIndustry">Industry</span>
+                                </div>
+                                <p class="description" id="compDescription">Loading company profile...</p>
+                                <a href="#" target="_blank" id="compWebsite" class="website-link">Visit Official Website ↗</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Pass Python variable to JS -->
+    <script>
+        const CURRENT_SYMBOL = "{{ symbol }}";
+    </script>
+    
+    <!-- Page Specific JS -->
+    <script src="{{ url_for('static', filename='js/stock_detail.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

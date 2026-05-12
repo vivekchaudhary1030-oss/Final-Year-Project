@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis - StockPrice Prediction</title>
+    <!-- Global & Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stock_analysis.css') }}">
+    <!-- Chart.js for High-Performance Charting -->
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script></head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================
+             LEFT SIDEBAR
+        ========================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">StockPrice <span>Prediction</span></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('home') }}">🏠 Dashboard</a></li>
+                <li class="active"><a href="{{ url_for('stock_analysis') }}">📊 Stock Analysis</a></li>
+                <li><a href="{{ url_for('profile') }}">👤 Profile</a></li>
+                <li class="logout"><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- ==========================================
+             MAIN CONTENT AREA
+        ========================================== -->
+        <main class="main-content">
+            
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <div class="welcome-text">Advanced AI Analysis</div>
+                
+                <!-- GLOBAL SEARCH BAR -->
+                <div class="global-search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="globalSearchInput" class="search-input" placeholder="Search any stock..." autocomplete="off">
+                    <div id="searchDropdown" class="search-dropdown"></div>
+                </div>
+
+                <div class="market-status">
+                    <span class="status-dot open"></span> Market: <strong class="text-green">OPEN</strong>
+                </div>
+            </header>
+
+            <!-- ANALYSIS CONTENT -->
+            <div class="analysis-content">
+                
+                <!-- TOP CONTROLS -->
+                <div class="analysis-controls premium-card">
+                    <div class="control-group">
+                        <label>Select Asset</label>
+                        <select id="assetSelector" class="form-control selector">
+                            <option value="^NSEI">NIFTY 50 INDEX</option>
+                            <option value="RELIANCE.NS">Reliance Industries</option>
+                            <option value="TCS.NS">TCS</option>
+                            <option value="HDFCBANK.NS">HDFC Bank</option>
+                            <option value="INFY.NS">Infosys</option>
+                            <option value="AAPL">Apple Inc. (US)</option>
+                        </select>
+                    </div>
+                    <div class="control-group time-filters">
+                        <button class="time-btn" data-period="1mo">1M</button>
+                        <button class="time-btn" data-period="3mo">3M</button>
+                        <button class="time-btn active" data-period="6mo">6M</button>
+                        <button class="time-btn" data-period="1y">1Y</button>
+                        <button class="time-btn" data-period="5y">5Y</button>
+                    </div>
+                </div>
+
+                <div class="analysis-grid">
+                    
+                   <!-- CHART SECTION -->
+<div class="chart-section premium-card">
+    <div class="chart-header">
+        <h2 id="chartTitle">NIFTY 50 INDEX (^NSEI)</h2>
+        <div class="current-price" id="currentPrice">Loading...</div>
+    </div>
+    
+    <!-- 
+      IMPORTANT: We removed <canvas>. 
+      TradingView injects its own high-performance engine into this div.
+      Notice the ID is now "analysisChartContainer" to match our JS.
+    -->
+    <div class="chart-container skeleton" id="analysisChartContainer" style="height: 450px; width: 100%; position: relative;">
+        <!-- Chart will be injected here by stock_analysis.js -->
+    </div>
+</div>
+
+                    <!-- AI PREDICTION PANEL -->
+                    <div class="ai-panel premium-card">
+                        <div class="panel-header">
+                            <h2>🤖 AI Prediction Engine</h2>
+                            <span class="badge" style="background: rgba(0, 212, 255, 0.2); color: var(--accent-cyan);">Linear Regression</span>
+                        </div>
+                        
+                        <div class="prediction-box skeleton" id="aiBox">
+                            <div class="recommendation" id="aiRec">--</div>
+                            <div class="confidence">Confidence: <span id="aiConf">--%</span></div>
+                            
+                            <div class="prediction-stats">
+                                <div class="stat-row">
+                                    <span>7-Day Target</span>
+                                    <strong id="aiTarget">--</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Expected Move</span>
+                                    <strong id="aiMove">--</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KEY STATS -->
+                        <h3 class="stats-title">Key Statistics</h3>
+                        <div class="stats-grid skeleton" id="statsGrid">
+                            <div class="stat-item"><span>Market Cap</span><strong id="statMc">--</strong></div>
+                            <div class="stat-item"><span>P/E Ratio</span><strong id="statPe">--</strong></div>
+                            <div class="stat-item"><span>52W High</span><strong id="statHigh">--</strong></div>
+                            <div class="stat-item"><span>52W Low</span><strong id="statLow">--</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Page Specific JS -->
+    <script src="{{ url_for('static', filename='js/stock_analysis.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

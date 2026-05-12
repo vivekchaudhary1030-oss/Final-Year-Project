@@ -1,0 +1,183 @@
+/* Analysis Layout Grid */
+.analysis-content {
+    padding: 30px;
+}
+
+.analysis-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 25px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.control-group label {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.selector {
+    width: 250px;
+    cursor: pointer;
+}
+
+.time-filters {
+    background-color: var(--bg-dark);
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.time-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.time-btn:hover {
+    color: var(--text-primary);
+}
+
+.time-btn.active {
+    background-color: var(--bg-card);
+    color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+/* Grid Layout for Chart & AI */
+.analysis-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-header h2 {
+    font-size: 20px;
+}
+
+.current-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.chart-container {
+    position: relative;
+    height: 450px;
+    width: 100%;
+}
+
+/* AI Prediction Panel */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.prediction-box {
+    background: linear-gradient(145deg, #162235, #0d1421);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+    transition: all var(--transition-smooth);
+}
+
+.prediction-box.buy { border-color: var(--accent-green); box-shadow: 0 0 20px rgba(0, 255, 136, 0.1); }
+.prediction-box.sell { border-color: var(--accent-red); box-shadow: 0 0 20px rgba(255, 59, 92, 0.1); }
+.prediction-box.hold { border-color: var(--text-muted); }
+
+.recommendation {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.buy .recommendation { color: var(--accent-green); text-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+.sell .recommendation { color: var(--accent-red); text-shadow: 0 0 15px rgba(255, 59, 92, 0.4); }
+.hold .recommendation { color: var(--text-primary); }
+
+.confidence {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.prediction-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 15px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.stat-row span { color: var(--text-muted); }
+.stat-row strong { font-weight: 600; }
+
+/* Key Statistics */
+.stats-title {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat-item {
+    background-color: var(--bg-dark);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.stat-item strong {
+    font-size: 16px;
+    color: var(--text-primary);
+}

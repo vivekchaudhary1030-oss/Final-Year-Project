@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - StockPrice Prediction</title>
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Home specific CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================
+             LEFT SIDEBAR (Shared)
+        ========================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">StockPrice<span>Prediction</span></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="{{ url_for('home') }}">🏠 Dashboard</a></li>
+                <li><a href="{{ url_for('stock_analysis') }}">📊 Stock Analysis</a></li>
+                <li><a href="{{ url_for('profile') }}">👤 Profile</a></li>
+                <li class="logout"><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- ==========================================
+             MAIN CONTENT AREA
+        ========================================== -->
+        <main class="main-content">
+            
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <div class="welcome-text">Welcome, {{ user_name }}</div>
+                
+                <!-- GLOBAL SEARCH BAR -->
+                <div class="global-search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="globalSearchInput" class="search-input" placeholder="Search any stock (e.g., Reliance, AAPL)..." autocomplete="off">
+                    <div id="searchDropdown" class="search-dropdown">
+                        <!-- Suggestions will be injected here by JS in Step 11 -->
+                    </div>
+                </div>
+
+                <div class="market-status">
+                    <span class="status-dot open"></span> Market: <strong class="text-green">OPEN</strong>
+                </div>
+            </header>
+
+            <!-- SCROLLING TICKER -->
+            <div class="ticker-wrap">
+                <div class="ticker">
+                    <div class="ticker-item">NIFTY 50: <span class="text-green">22,514.65 (+0.4%)</span></div>
+                    <div class="ticker-item">SENSEX: <span class="text-green">74,227.63 (+0.5%)</span></div>
+                    <div class="ticker-item">BANK NIFTY: <span class="text-red">48,061.35 (-0.2%)</span></div>
+                    <div class="ticker-item">RELIANCE: <span class="text-green">2,934.15 (+1.2%)</span></div>
+                    <div class="ticker-item">TCS: <span class="text-red">3,980.00 (-0.8%)</span></div>
+                    <!-- Duplicated for smooth infinite scroll -->
+                    <div class="ticker-item">NIFTY 50: <span class="text-green">22,514.65 (+0.4%)</span></div>
+                    <div class="ticker-item">SENSEX: <span class="text-green">74,227.63 (+0.5%)</span></div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="dashboard-content">
+                
+                <!-- INDEX CARDS -->
+                <div class="index-cards">
+                    <div class="premium-card index-card">
+                        <h3>NIFTY 50</h3>
+                        <div class="price">22,514.65</div>
+                        <div class="change text-green">+89.20 (0.40%)</div>
+                    </div>
+                    <div class="premium-card index-card">
+                        <h3>SENSEX</h3>
+                        <div class="price">74,227.63</div>
+                        <div class="change text-green">+350.81 (0.47%)</div>
+                    </div>
+                    <div class="premium-card index-card">
+                        <h3>BANK NIFTY</h3>
+                        <div class="price">48,061.35</div>
+                        <div class="change text-red">-120.45 (-0.25%)</div>
+                    </div>
+                </div>
+
+                <!-- STOCK LIST TABLE -->
+                <div class="premium-card table-card">
+                    <div class="table-header">
+                        <h2>Top Market Movers</h2>
+                        <input type="text" id="tableSearch" class="form-control" placeholder="Filter table..." style="width: 250px;">
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="stock-table" id="marketTable">
+                            <thead>
+                                <tr>
+                                    <th>Stock Name</th>
+                                    <th>Symbol</th>
+                                    <th>Price (₹)</th>
+                                    <th>Change</th>
+                                    <th>% Change</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Hardcoded default list for display, clicking goes to detail page -->
+                                <tr onclick="window.location.href='/stock-detail/RELIANCE.NS'">
+                                    <td>Reliance Industries</td><td>RELIANCE.NS</td><td>2,934.15</td><td class="text-green">+35.20</td><td class="text-green">+1.21%</td>
+                                </tr>
+                                <tr onclick="window.location.href='/stock-detail/TCS.NS'">
+                                    <td>Tata Consultancy Services</td><td>TCS.NS</td><td>3,980.00</td><td class="text-red">-32.10</td><td class="text-red">-0.80%</td>
+                                </tr>
+                                <tr onclick="window.location.href='/stock-detail/INFY.NS'">
+                                    <td>Infosys Limited</td><td>INFY.NS</td><td>1,485.50</td><td class="text-green">+12.40</td><td class="text-green">+0.84%</td>
+                                </tr>
+                                <tr onclick="window.location.href='/stock-detail/HDFCBANK.NS'">
+                                    <td>HDFC Bank</td><td>HDFCBANK.NS</td><td>1,530.25</td><td class="text-green">+8.15</td><td class="text-green">+0.54%</td>
+                                </tr>
+                                <tr onclick="window.location.href='/stock-detail/ICICIBANK.NS'">
+                                    <td>ICICI Bank</td><td>ICICIBANK.NS</td><td>1,085.90</td><td class="text-red">-5.60</td><td class="text-red">-0.51%</td>
+                                </tr>
+                                <tr onclick="window.location.href='/stock-detail/SBIN.NS'">
+                                    <td>State Bank of India</td><td>SBIN.NS</td><td>765.40</td><td class="text-green">+15.20</td><td class="text-green">+2.03%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Page Specific JS -->
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+    <!-- Global JS for Search will be linked here in Step 11 -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

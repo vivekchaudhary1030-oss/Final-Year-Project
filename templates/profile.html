@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - StockPrice Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================
+             LEFT SIDEBAR
+        ========================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">StockPrice  <span>Prediction</span></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('home') }}">🏠 Dashboard</a></li>
+                <li><a href="{{ url_for('stock_analysis') }}">📊 Stock Analysis</a></li>
+                <li class="active"><a href="{{ url_for('profile') }}">👤 Profile</a></li>
+                <li class="logout"><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- ==========================================
+             MAIN CONTENT AREA
+        ========================================== -->
+        <main class="main-content">
+            
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <div class="welcome-text">Account Settings</div>
+                
+                <!-- GLOBAL SEARCH BAR -->
+                <div class="global-search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="globalSearchInput" class="search-input" placeholder="Search any stock..." autocomplete="off">
+                    <div id="searchDropdown" class="search-dropdown"></div>
+                </div>
+
+                <div class="market-status">
+                    <span class="status-dot open"></span> Market: <strong class="text-green">OPEN</strong>
+                </div>
+            </header>
+
+            <!-- PROFILE CONTENT -->
+            <div class="profile-content">
+                
+                <div class="profile-grid">
+                    
+                    <!-- LEFT COLUMN: Profile Info & Form -->
+                    <div class="profile-main premium-card">
+                        <h2>Personal Information</h2>
+                        
+                        <form id="profileForm" enctype="multipart/form-data">
+                            
+                            <!-- Profile Photo Section -->
+                            <div class="avatar-section">
+                                <div class="avatar-wrapper">
+                                    <img src="{{ url_for('static', filename='uploads/' + (user.profile_image if user.profile_image else 'default.png')) }}" alt="Profile Photo" id="avatarPreview" class="avatar-image">
+                                    <div class="avatar-overlay">
+                                        <span>📷 Change</span>
+                                    </div>
+                                    <input type="file" id="photoUpload" name="profile_photo" accept="image/png, image/jpeg" class="hidden-upload">
+                                </div>
+                                <div class="avatar-info">
+                                    <h3>{{ user.full_name }}</h3>
+                                    <p class="text-muted">Member since {{ user.created_at.strftime('%B %Y') if user.created_at else '2024' }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Editable Fields -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" name="full_name" class="form-control" value="{{ user.full_name }}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" name="phone" class="form-control" value="{{ user.phone }}">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address (Read Only)</label>
+                                <input type="email" class="form-control" value="{{ user.email }}" readonly style="opacity: 0.7; cursor: not-allowed;">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" name="location" class="form-control" value="{{ user.location }}" placeholder="e.g. Mumbai, India">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea name="bio" class="form-control" rows="3" placeholder="A short bio about your trading journey...">{{ user.bio }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit" id="saveProfileBtn">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Password & Watchlist -->
+                    <div class="profile-side">
+                        
+                        <!-- Change Password Card -->
+                        <div class="premium-card password-card">
+                            <h2>Security</h2>
+                            <form id="passwordForm">
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn-glow" style="width: 100%;">Update Password</button>
+                            </form>
+                        </div>
+
+                        <!-- Watchlist Management -->
+                        <div class="premium-card watchlist-manage-card">
+                            <h2>My Watchlist</h2>
+                            <div class="watchlist-items" id="profileWatchlist">
+                                <!-- Dummy data for UI, will be dynamic in Step 14 -->
+                                <div class="watch-item">
+                                    <div>
+                                        <strong>RELIANCE.NS</strong>
+                                        <span class="badge nse" style="display:block; width:fit-content; margin-top:3px;">NSE</span>
+                                    </div>
+                                    <button class="btn-remove" onclick="removeWatchlist(this)">❌</button>
+                                </div>
+                                <div class="watch-item">
+                                    <div>
+                                        <strong>AAPL</strong>
+                                        <span class="badge nasdaq" style="display:block; width:fit-content; margin-top:3px;">NASDAQ</span>
+                                    </div>
+                                    <button class="btn-remove" onclick="removeWatchlist(this)">❌</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast">Profile updated successfully!</div>
+
+    <!-- Page Specific JS -->
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

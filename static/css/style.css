@@ -1,0 +1,264 @@
+/* ==========================================
+   Google Fonts: Inter
+========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   Global Variables (Premium Dark Theme)
+========================================== */
+:root {
+    --bg-dark: #0a0e1a;
+    --bg-sidebar: #0d1117;
+    --bg-card: #111827;
+    --bg-navbar: #0d1117;
+    
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3b5c;
+    
+    --text-primary: #ffffff;
+    --text-muted: #8892a4;
+    
+    --border-color: #1e2a3a;
+    --glass-bg: rgba(17, 24, 39, 0.85);
+    
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.3s ease;
+}
+
+/* ==========================================
+   Reset & Base Styles
+========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent-cyan);
+    transition: all var(--transition-smooth);
+}
+
+a:hover {
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+}
+
+/* ==========================================
+   Layout Structure (App Shell)
+========================================== */
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ==========================================
+   Premium UI Components (Cards & Buttons)
+========================================== */
+.premium-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 212, 255, 0.05);
+}
+
+.btn-glow {
+    background-color: transparent;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+}
+
+.btn-glow:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.btn-submit {
+    background: linear-gradient(90deg, #00d4ff 0%, #0077ff 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--transition-smooth);
+}
+
+.btn-submit:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    transform: scale(1.02);
+}
+
+/* ==========================================
+   Global Search Bar (Navbar)
+========================================== */
+.global-search-wrapper {
+    position: relative;
+    width: 400px;
+    margin: 0 auto;
+}
+
+.search-input {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 15px 10px 40px;
+    border-radius: 20px;
+    outline: none;
+    transition: all var(--transition-smooth);
+}
+
+.search-input:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+/* Glassmorphism Dropdown */
+.search-dropdown {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none; /* Hidden by default via JS */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.search-dropdown.active {
+    display: block;
+}
+
+.search-item {
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(30, 42, 58, 0.5);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.search-item:hover, .search-item.selected {
+    background-color: rgba(0, 212, 255, 0.1);
+}
+
+.search-item-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.search-item-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Exchange Badges */
+.badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+.badge.nse { background-color: rgba(0, 119, 255, 0.2); color: #66b3ff; }
+.badge.bse { background-color: rgba(255, 136, 0, 0.2); color: #ffad33; }
+.badge.nasdaq { background-color: rgba(153, 51, 255, 0.2); color: #c266ff; }
+.badge.nyse { background-color: rgba(0, 255, 136, 0.2); color: var(--accent-green); }
+.badge.default { background-color: var(--border-color); color: var(--text-muted); }
+
+/* ==========================================
+   Utilities & Animations
+========================================== */
+.text-green { color: var(--accent-green) !important; }
+.text-red { color: var(--accent-red) !important; }
+.text-cyan { color: var(--accent-cyan) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+/* Form Inputs */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+.form-control {
+    width: 100%;
+    padding: 12px;
+    background-color: #0a0e1a;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: white;
+    transition: border 0.3s ease;
+}
+.form-control:focus {
+    border-color: var(--accent-cyan);
+    outline: none;
+}
+
+/* Skeleton Loader */
+@keyframes pulse {
+    0% { background-color: var(--border-color); }
+    50% { background-color: #2a3b52; }
+    100% { background-color: var(--border-color); }
+}
+.skeleton {
+    animation: pulse 1.5s infinite ease-in-out;
+    border-radius: 4px;
+}
+
+/* Custom Scrollbar for dark theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
